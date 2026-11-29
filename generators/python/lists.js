@@ -33,6 +33,13 @@ Blockly.Python['lists_append'] = function(block) {
   return list + '.append(' + item + ')\n';
 };
 
+Blockly.Python['lists_extend'] = function(block) {
+  // Add every element of one list to the end of another (list.extend()).
+  var items = Blockly.Python.valueToCode(block, 'ITEMS', Blockly.Python.ORDER_NONE) || '[]';
+  var list = Blockly.Python.valueToCode(block, 'LIST', Blockly.Python.ORDER_MEMBER) || '[]';
+  return list + '.extend(' + items + ')\n';
+};
+
 Blockly.Python['lists_remove'] = function(block) {
   var item = Blockly.Python.valueToCode(block, 'ITEM', Blockly.Python.ORDER_NONE) || 'None';
   var list = Blockly.Python.valueToCode(block, 'LIST', Blockly.Python.ORDER_MEMBER) || '[]';
