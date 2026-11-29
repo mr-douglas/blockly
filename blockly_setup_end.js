@@ -99,7 +99,7 @@ toolboxString += '<block type="lists_getSublist"><value name="LIST"><block type=
 toolboxString += '<block type="lists_split"><value name="DELIM"><shadow type="text"><field name="TEXT">,</field></shadow></value></block>'; 
 toolboxString += '<block type="lists_sort"></block>';
 toolboxString += '<block type="lists_append"><value name="ITEM"><shadow type="text"><field name="TEXT">item</field></shadow></value><value name="LIST"><block type="variables_get"><field name="VAR">list</field></block></value></block>';
-toolboxString += '<block type="lists_extend"><value name="ITEMS"><block type="lists_create_with"><mutation items="2"></mutation><value name="ADD0"><shadow type="text"><field name="TEXT">item 1</field></shadow></value><value name="ADD1"><shadow type="text"><field name="TEXT">item 2</field></shadow></value></block></value><value name="LIST"><block type="variables_get"><field name="VAR">list</field></block></value></block>';
+toolboxString += '<block type="lists_extend"><value name="LIST"><block type="variables_get"><field name="VAR">list</field></block></value></block>';
 toolboxString += '<block type="lists_remove"><value name="ITEM"><shadow type="text"><field name="TEXT">item</field></shadow></value><value name="LIST"><block type="variables_get"><field name="VAR">list</field></block></value></block>';
 toolboxString += '<block type="lists_pop"><value name="LIST"><block type="variables_get"><field name="VAR">list</field></block></value><value name="AT"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block>';
 toolboxString += '<block type="lists_shuffle"><value name="LIST"><block type="variables_get"><field name="VAR">list</field></block></value></block>';
