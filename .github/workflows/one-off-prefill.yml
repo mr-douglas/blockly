@@ -1,0 +1,31 @@
+name: One-off prefill main window
+on:
+  push:
+    branches: [prefill-main-window]
+    paths: [.github/workflows/one-off-prefill.yml, .github/one-off/**]
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --prefix /tmp/t jsdom@24
+      - name: Edit
+        run: |
+          python3 .github/one-off/edit.py
+          node --check blockly_setup_end.js
+          git diff --stat
+      - name: Test
+        run: NODE_PATH=/tmp/t/node_modules node .github/one-off/test.js
+      - name: Commit
+        run: |
+          git hash-object blockly_setup_end.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blockly_setup_end.js
+          git commit -m "Prefill 'set [window] to main window' when there is only one window"
+          git push
