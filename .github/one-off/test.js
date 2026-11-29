@@ -35,7 +35,7 @@ assert(callbacks.GUI_Windows, 'GUI_Windows callback was not registered');
 function flyout(names) {
   const ws = new B.Workspace();
   names.forEach((n) => ws.createVariable(n, 'GUI_Window'));
-  const list = callbacks.GUI_Windows(ws);
+  const list = Array.from(callbacks.GUI_Windows(ws));
   const root = list.find((x) => x.getAttribute && x.getAttribute('type') === 'tkinter_set_window_as_root');
   assert(root, 'no set-as-main-window block in flyout');
   return {ws, list, root};
@@ -58,9 +58,9 @@ const code = B.Python.workspaceToCode(f.ws);
 console.log(code);
 assert(code.includes('my_window = tkinter.Tk()'), 'wrong Python');
 // The flyout order is unchanged: getter, then set-as-main
-const types = f.list.filter((x) => x.getAttribute).map((x) => x.tagName.toLowerCase() === 'button' ? 'button' : x.getAttribute('type'));
+const types = f.list.filter((x) => x.getAttribute).map((x) => String(x.tagName.toLowerCase() === 'button' ? 'button' : x.getAttribute('type')));
 console.log(types.join(', '));
-assert.deepStrictEqual(types.slice(0, 4), ['button', 'tkinter_variables_get_window', 'tkinter_set_window_as_root', 'tkinter_set_additional_window']);
+assert.strictEqual(types.slice(0, 4).join(','), 'button,tkinter_variables_get_window,tkinter_set_window_as_root,tkinter_set_additional_window');
 console.log('1 window: prefilled OK');
 
 // 2 windows: empty
