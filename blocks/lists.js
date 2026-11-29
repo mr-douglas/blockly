@@ -136,6 +136,28 @@ Blockly.defineBlocksWithJsonArray([  // BEGIN JSON EXTRACT
     "helpUrl": ""
   },
   {
+    "type": "lists_extend",
+    "message0": "add the elements of %1 to the end of %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ITEMS",
+        "check": "Array"
+      },
+      {
+        "type": "input_value",
+        "name": "LIST",
+        "check": "Array"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "style": "list_blocks",
+    "tooltip": "Add every element of the first list to the end of the second list (list.extend() in Python).",
+    "helpUrl": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists"
+  },
+  {
     "type": "lists_remove",
     "message0": "remove %1 from %2",
     "args0": [
