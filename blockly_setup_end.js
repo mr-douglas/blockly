@@ -237,7 +237,21 @@ workspace.registerToolboxCategoryCallback('GUI_Windows', function(workspace){
                                                                                         xmlList.push(block);
                                                                                       }
 																					}
-                                                                                      xmlList.push(Blockly.Xml.textToDom('<block type="tkinter_set_window_as_root"></block>'));
+                                                                                      if (variableModelList.length == 1) {
+                                                                                        // Only one window, so it must be the main window: fill it in
+                                                                                        var rootBlock = Blockly.utils.xml.createElement('block');
+                                                                                        rootBlock.setAttribute('type', 'tkinter_set_window_as_root');
+                                                                                        var rootValue = Blockly.utils.xml.createElement('value');
+                                                                                        rootValue.setAttribute('name', 'WINDOW');
+                                                                                        var rootWindow = Blockly.utils.xml.createElement('block');
+                                                                                        rootWindow.setAttribute('type', 'tkinter_variables_get_window');
+                                                                                        rootWindow.appendChild(Blockly.Variables.generateVariableFieldDom(variableModelList[0]));
+                                                                                        rootValue.appendChild(rootWindow);
+                                                                                        rootBlock.appendChild(rootValue);
+                                                                                        xmlList.push(rootBlock);
+                                                                                      } else {
+                                                                                        xmlList.push(Blockly.Xml.textToDom('<block type="tkinter_set_window_as_root"></block>'));
+                                                                                      }
                                                                                       if (variableModelList.length>1) {
                                                                                       }
                                                                                         xmlList.push(Blockly.Xml.textToDom('<block type="tkinter_set_additional_window"></block>'));
