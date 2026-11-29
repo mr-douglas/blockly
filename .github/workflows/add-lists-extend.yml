@@ -1,0 +1,37 @@
+# One-off workflow: runs .github/scripts/add_lists_extend.js and commits the result.
+# (The compressed files are too large to edit by hand.) Delete after it has run.
+name: Add lists_extend block
+
+on:
+  push:
+    branches: [add-lists-extend]
+    paths:
+      - .github/workflows/add-lists-extend.yml
+      - .github/scripts/add_lists_extend.js
+
+permissions:
+  contents: write
+
+jobs:
+  add-block:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add lists_extend
+        run: node .github/scripts/add_lists_extend.js
+      - name: Check the JavaScript still parses
+        run: |
+          for f in blocks_compressed.js python_compressed.js blockly_setup_end.js blocks/lists.js generators/python/lists.js; do
+            node --check "$f"
+          done
+          git hash-object blocks_compressed.js python_compressed.js blockly_setup_end.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blocks/lists.js generators/python/lists.js blocks_compressed.js python_compressed.js blockly_setup_end.js
+          git diff --cached --quiet || git commit -m "Add lists_extend block: add the elements of [list] to the end of [list]"
+          git push
